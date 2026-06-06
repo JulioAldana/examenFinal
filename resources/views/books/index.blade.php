@@ -1,4 +1,6 @@
-@extends('layouts.app', ['title' => 'Libros - Biblioteca Examen'])
+@extends('layouts.app')
+
+@section('title', 'Catálogo de Libros')
 
 @section('content')
     <section class="page-title">
@@ -18,14 +20,20 @@
             </tr>
         </thead>
         <tbody>
-            @foreach ($books as $book)
+            @forelse ($books as $book)
                 <tr>
                     <td data-label="Titulo">{{ $book->title }}</td>
                     <td data-label="Anio">{{ $book->year }}</td>
                     <td data-label="Autor">{{ $book->author->name }}</td>
                     <td data-label="Nacionalidad">{{ $book->author->nationality }}</td>
                 </tr>
-            @endforeach
+            @empty
+                <tr>
+                    <td colspan="4">
+                        <div class="empty-state">No hay libros registrados.</div>
+                    </td>
+                </tr>
+            @endforelse
         </tbody>
     </table>
 @endsection
