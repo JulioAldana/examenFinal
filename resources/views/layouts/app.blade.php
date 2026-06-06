@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ $title ?? 'Biblioteca Examen' }}</title>
+    <title>@yield('title', 'Biblioteca')</title>
     <style>
         :root {
             color-scheme: light;
@@ -157,6 +157,14 @@
             border-bottom: 0;
         }
 
+        .empty-state {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            color: var(--muted);
+            padding: 18px;
+        }
+
         @media (max-width: 640px) {
             .topbar,
             .page-title {
@@ -200,7 +208,7 @@
 <body>
     <header>
         <div class="container topbar">
-            <div class="brand">Biblioteca Examen</div>
+            <div class="brand">Biblioteca</div>
             <nav aria-label="Principal">
                 <a href="{{ route('authors.index') }}" @class(['active' => request()->routeIs('authors.index')])>Autores</a>
                 <a href="{{ route('books.index') }}" @class(['active' => request()->routeIs('books.index')])>Libros</a>
