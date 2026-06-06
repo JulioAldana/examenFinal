@@ -17,8 +17,8 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         Author::factory()
-            ->count(10)
-            ->has(Book::factory()->count(3))
+            ->count(20)
+            ->has(Book::factory()->count(5))
             ->create();
     }
 }

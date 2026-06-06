@@ -18,8 +18,34 @@ class BookFactory extends Factory
      */
     public function definition(): array
     {
+        $prefix = fake()->randomElement([
+            'El camino',
+            'La sombra',
+            'El secreto',
+            'La memoria',
+            'El viaje',
+            'La casa',
+            'El jardin',
+            'La ciudad',
+            'El ultimo dia',
+            'La voz',
+        ]);
+
+        $suffix = fake()->randomElement([
+            'del tiempo',
+            'de la luna',
+            'del destino',
+            'de los recuerdos',
+            'del silencio',
+            'de la esperanza',
+            'del invierno',
+            'de la biblioteca',
+            'del mar',
+            'de las estrellas',
+        ]);
+
         return [
-            'title' => fake()->sentence(3),
+            'title' => "{$prefix} {$suffix}",
             'year' => fake()->numberBetween(1950, 2024),
             'author_id' => Author::factory(),
         ];
